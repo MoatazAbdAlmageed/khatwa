@@ -22,14 +22,14 @@ Try a finished lesson: [examples/how-dns-works.html](examples/how-dns-works.html
 As a plugin, from inside Claude Code:
 
 ```
-/plugin marketplace add GITHUB_USER/khatwa
+/plugin marketplace add MoatazAbdAlmageed/khatwa
 /plugin install khatwa@khatwa
 ```
 
 Or with the skills CLI:
 
 ```sh
-npx skills add GITHUB_USER/khatwa
+npx skills add MoatazAbdAlmageed/khatwa
 ```
 
 Or by hand: copy `skills/khatwa/` to `~/.claude/skills/khatwa/` (all projects) or `.claude/skills/khatwa/` (one project).

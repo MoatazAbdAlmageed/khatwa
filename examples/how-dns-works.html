@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="booting">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المتصفح بيلاقي الموقع إزاي؟ (DNS)</title>
+  <link rel="stylesheet" href="../skills/khatwa/assets/lesson.css">
+</head>
+<body>
+<main data-home="../README.md">
+  <h1>🌐 المتصفح بيلاقي الموقع إزاي؟ رحلة اسم لحد ما يبقى عنوان</h1>
+  <p class="meta">الوقت: 10 دقايق · 8 خطوات · المصدر: معرفة عامة عن الـ DNS</p>
+
+  <section class="step" data-tag="ابدأ" data-trail="⌨️ كتبت example.com">
+    <h2>كتبت <code>example.com</code> ودوست Enter</h2>
+    <p>الكمبيوتر ما يعرفش أسماء. الأجهزة على الإنترنت بتكلم بعض بأرقام اسمها <strong>عناوين IP</strong>، زي <code>93.184.215.14</code>.</p>
+    <p>يعني لازم حد يترجم الاسم لرقم قبل ما الصفحة تفتح. الترجمة دي اسمها <strong>DNS</strong>، وهنمشي معاها خطوة خطوة.</p>
+    <div class="box goal"><h3>في الآخر هتعرف</h3><p>الاسم بيتحول لعنوان إزاي، مين بيسأل مين، وليه أغلب المرات بتبقى سريعة جدًا.</p></div>
+  </section>
+
+  <section class="step" data-tag="تابعه" data-trail="🗂️ الكاش">
+    <h2>أول حاجة: يمكن أنا عارفه أصلًا؟</h2>
+    <p>المتصفح بيدوّر الأول في ذاكرته (الكاش). لو لقى الاسم من زيارة قريبة، خلاص، مفيش أي سؤال على الشبكة.</p>
+    <p>لو مش لاقيه، بيسأل نظام التشغيل، واللي عنده كاش هو كمان.</p>
+    <div class="quiz">
+      <p class="q">فتحت نفس الموقع للمرة التانية بعد دقيقة. غالبًا إيه اللي هيحصل؟</p>
+      <button>هيسأل كل سيرفرات الـ DNS في العالم من الأول</button>
+      <button data-correct>هيلاقي العنوان في الكاش ومش هيسأل حد</button>
+      <button>هيفتح من غير عنوان خالص</button>
+      <p class="reason">العنوان اتحفظ من المرة الأولى، فالمرة التانية بتخلص في أجزاء من الثانية.</p>
+    </div>
+  </section>
+
+  <section class="step" data-tag="تابعه" data-trail="📮 الـ resolver">
+    <h2>مش لاقيه؟ نسأل الـ resolver</h2>
+    <p>جهازك بيبعت السؤال لسيرفر اسمه <strong>resolver</strong>، غالبًا بتاع شركة الإنترنت أو خدمة زي <code>1.1.1.1</code>. ده اللي هيلف ويجيب الإجابة بالنيابة عنك.</p>
+    <div class="diagram"><pre class="mermaid">
+flowchart LR
+  B["🧭 المتصفح"]:::user --> R["📮 resolver"]:::server
+  R --> ROOT["🌳 root"]:::external
+  R --> TLD["🏷️ .com"]:::external
+  R --> AUTH["🏠 سيرفر الموقع<br/>authoritative"]:::good
+  AUTH -.->|العنوان| R
+  R -.->|العنوان| B
+  linkStyle 0,3,4,5 stroke:#67e8f9,stroke-width:3px
+    </pre></div>
+    <div class="order">
+      <p class="q">الـ resolver بيسأل مين بالترتيب؟</p>
+      <ol><li>سيرفر الـ root</li><li>سيرفر الـ .com</li><li>سيرفر الموقع نفسه (authoritative)</li></ol>
+      <p class="reason">كل واحد بيقوله "مش عندي، بس اسأل فلان": الـ root يعرف مين مسؤول عن <code>.com</code>، و <code>.com</code> يعرف مين مسؤول عن <code>example.com</code>.</p>
+    </div>
+  </section>
+
+  <section class="step" data-tag="نظرة أقرب" data-trail="🏠 الإجابة">
+    <h2>الإجابة: سجل اسمه A</h2>
+    <p>سيرفر الموقع بيرد بسجل نوعه <code>A</code> فيه العنوان، ومعاه رقم اسمه <strong>TTL</strong>: الإجابة دي تفضل صالحة كام ثانية.</p>
+    <div class="reveal"><button>اضغط وشوف شكل الإجابة</button><div class="hidden"><pre><code>example.com.   3600   IN   A   93.184.215.14</code></pre><p>الـ 3600 هي الـ TTL: ساعة كاملة الكل يقدر يستخدم الإجابة دي من الكاش.</p></div></div>
+    <div class="type" data-answer="ttl">
+      <p class="q">اسم الرقم اللي بيحدد الإجابة تتحفظ في الكاش قد إيه؟</p>
+      <p class="reason">الـ TTL (Time To Live). كل ما يكبر، الأسئلة تقل، بس أي تغيير في العنوان ياخد وقت أطول عشان يوصل للناس.</p>
+    </div>
+  </section>
+
+  <section class="step" data-tag="جرّب بإيدك" data-trail="🕹️ الكاش شغّال؟">
+    <h2>العب بالكاش</h2>
+    <p>دوس على المفتاح: لما الكاش يبقى شغّال، الإجابة بتيجي من غير ولا سؤال على الشبكة.</p>
+    <div class="toggle" data-values="4 أسئلة|0 أسئلة" data-captions="الكاش فاضي: لفّة كاملة|الكاش فيه الإجابة: على طول" data-required></div>
+  </section>
+
+  <section class="step" data-tag="حالة" data-trail="💥 العنوان اتغير">
+    <h2>حالة: الموقع نقل لسيرفر جديد</h2>
+    <p>صاحب الموقع غيّر العنوان، بس الـ TTL القديم كان يوم كامل. ناس كتير لسه بيروحوا للسيرفر القديم لحد ما الكاش عندهم يخلص.</p>
+    <div class="quiz">
+      <p class="q">عايز تنقل الموقع بكرة من غير ما الناس تتوه. تعمل إيه النهارده؟</p>
+      <button>تزوّد الـ TTL لأسبوع، عشان الإجابة القديمة تفضل ثابتة وقت النقل</button>
+      <button data-correct>تقلل الـ TTL لدقايق قبلها بيوم، فالكاش يتجدد بسرعة وقت النقل</button>
+      <button>تسيب الـ TTL زي ما هو، وتغيّر الـ IP بكرة بدري قبل ما الناس تصحى</button>
+      <p class="reason">إنت ما تقدرش تمسح كاش حد. اللي في إيدك إنك تقصّر مدة صلاحية الإجابة قبل التغيير.</p>
+    </div>
+  </section>
+
+  <section class="step" data-tag="نظرة أقرب" data-trail="⏱️ السرعة">
+    <h2>ليه أغلب المرات سريعة؟</h2>
+    <p>لأن في كل محطة فيه كاش: المتصفح، ونظام التشغيل، والـ resolver. اللفة الكاملة على الـ root و <code>.com</code> بتحصل نادرًا، والباقي إجابات محفوظة.</p>
+    <div class="quiz">
+      <p class="q">مين أكتر واحد بيوفّر أسئلة لكل الناس اللي على نفس شركة الإنترنت؟</p>
+      <button>كاش المتصفح، لأنه أقرب حاجة للمستخدم</button>
+      <button data-correct>كاش الـ resolver، لأنه بيخدم آلاف المستخدمين</button>
+      <button>سيرفر الـ root، لأنه بيعرف كل المواقع</button>
+      <p class="reason">أول واحد يسأل عن موقع بيدفع تمن اللفة، والباقيين بياخدوا الإجابة من كاش الـ resolver.</p>
+    </div>
+  </section>
+
+  <section class="step" data-tag="الخلاصة" data-trail="🏁 خلصت">
+    <h2>الخلاصة</h2>
+    <ul>
+      <li>الـ DNS بيترجم الاسم لعنوان IP.</li>
+      <li>الكاش الأول: المتصفح، ونظام التشغيل، والـ resolver.</li>
+      <li>من غير كاش: root ← <code>.com</code> ← سيرفر الموقع.</li>
+      <li>الـ TTL بيحدد الإجابة تعيش قد إيه، وبتقلّله قبل أي نقل.</li>
+    </ul>
+    <div class="box say"><h3>تقولها في اجتماع كده</h3><p>"لو هننقل السيرفر، نقلل الـ TTL قبلها بيوم، عشان الكاش عند الناس يتجدد بسرعة ومحدش يروح للعنوان القديم."</p></div>
+    <button class="restart"></button>
+  </section>
+</main>
+<script src="../skills/khatwa/assets/mermaid.min.js"></script>
+<script src="../skills/khatwa/assets/lesson.js"></script>
+</body>
+</html>

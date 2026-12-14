@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "khatwa",
+  "description": "Khatwa: turn any topic into a step-by-step interactive lesson",
+  "owner": {
+    "name": "Moataz Mohammady"
+  },
+  "plugins": [
+    {
+      "name": "khatwa",
+      "description": "Turn any topic, link, PDF, book chapter or code area into a step-by-step interactive lesson page in Arabic or English, with questions that lock \"next\", a score, diagrams and hands-on widgets.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Moataz Mohammady"
+      },
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/khatwa"],
+      "category": "learning",
+      "keywords": ["lesson", "tutorial", "education", "arabic", "rtl", "quiz", "mermaid"]
+    }
+  ]
+}

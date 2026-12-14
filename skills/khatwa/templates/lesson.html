@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- lang/dir: "ar"/"rtl" for Arabic, "en"/"ltr" for English. class="booting" lets diagrams draw before steps hide. -->
+<html lang="ar" dir="rtl" class="booting">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LESSON TITLE</title>
+  <link rel="stylesheet" href="assets/lesson.css">
+</head>
+<body>
+<main data-home="index.html">
+  <h1>LESSON TITLE</h1>
+  <p class="meta">الوقت: 20 دقيقة · 8 خطوات · المصدر: SOURCE</p>
+
+  <!-- Every step: data-tag (badge), data-trail (breadcrumb), optional data-say (what the guide says). -->
+  <section class="step" data-tag="ابدأ" data-trail="🚪 البداية" data-say="OPTIONAL GUIDE LINE">
+    <h2>STEP TITLE</h2>
+    <p>Short sentences. One idea per step.</p>
+    <div class="box goal"><h3>في الآخر هتعرف</h3><p>…</p></div>
+  </section>
+
+  <section class="step" data-tag="تابعه" data-trail="🔎 …">
+    <h2>A choice question</h2>
+    <div class="quiz">
+      <p class="q">QUESTION?</p>
+      <button>A believable wrong answer</button>
+      <button data-correct>The right answer</button>
+      <button>Another believable wrong answer</button>
+      <p class="reason">Why the right answer is right, in one or two lines.</p>
+    </div>
+  </section>
+
+  <section class="step" data-tag="نظرة أقرب" data-trail="🧩 …">
+    <h2>A diagram and an order puzzle</h2>
+    <div class="diagram"><pre class="mermaid">
+flowchart LR
+  A["👤 first"]:::user --> B["🖥️ second"]:::server
+  B --> C[("🗄️ third")]:::data
+  linkStyle 0,1 stroke:#67e8f9,stroke-width:3px
+    </pre></div>
+    <div class="order">
+      <p class="q">رتّب الخطوات:</p>
+      <ol><li>first, in the right order</li><li>second</li><li>third</li></ol>
+      <p class="reason">Why this order.</p>
+    </div>
+  </section>
+
+  <section class="step" data-tag="جرّب بإيدك" data-trail="🕹️ …">
+    <h2>Play with it</h2>
+    <div class="toggle" data-values="0|1" data-captions="مطفي|شغّال" data-required></div>
+    <div class="reveal"><button>اضغط وشوف</button><div class="hidden"><p>The hidden answer.</p></div></div>
+    <div class="type" data-answer="answer|another spelling">
+      <p class="q">Type the word:</p>
+      <p class="reason">Why.</p>
+    </div>
+  </section>
+
+  <section class="step" data-tag="حالة" data-trail="⚠️ …">
+    <h2>What happens when something goes differently</h2>
+    <p class="path">src/real/file.php</p>
+    <pre><code>// short real excerpt, never invented, no Arabic inside code</code></pre>
+  </section>
+
+  <section class="step" data-tag="الخلاصة" data-trail="🏁 خلصت">
+    <h2>الخلاصة</h2>
+    <ul><li>…</li></ul>
+    <div class="box say"><h3>تقولها في اجتماع كده</h3><p>"One sentence the learner can say out loud."</p></div>
+    <button class="restart"></button>
+  </section>
+</main>
+<script src="assets/mermaid.min.js"></script>
+<script src="assets/lesson.js"></script>
+</body>
+</html>

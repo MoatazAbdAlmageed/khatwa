@@ -17,6 +17,11 @@ no build step.
 
 Try a finished lesson: [examples/how-dns-works.html](examples/how-dns-works.html) (download the repo and open it in a browser).
 
+## Inspiration
+
+Khatwa is inspired by [Bugsy](https://bugsy.mohamed-raslan.com/ar), the wonderful site by Mohamed Raslan. I learned a lot
+from it and loved the way it teaches, so I wanted to have the same thing for any new topic I want to study and understand.
+
 ## Install
 
 As a plugin, from inside Claude Code:
